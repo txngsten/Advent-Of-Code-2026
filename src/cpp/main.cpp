@@ -5,21 +5,36 @@
 
 
 static void empiricalAnalysis(Day& daySolution) {
-    auto startOne = std::chrono::high_resolution_clock::now();
+    using namespace std::chrono;
+
+    auto printElapsed = [&daySolution](const std::string& part, auto elapsed) -> void {
+        auto sec = duration<double>(elapsed).count();
+        auto ms = duration<double, std::milli>(elapsed).count();
+        auto us = duration_cast<microseconds>(elapsed).count();
+
+        std::cout << part << "Elapsed time: "
+                  << std::fixed << std::setprecision(6) << sec << " s | "
+                  << std::setprecision(3) << ms << " ms | "
+                  << us << " us" << '\n';
+    };
+
+    auto start = high_resolution_clock::now();
     daySolution.solvePartOne();
-    auto endOne = std::chrono::high_resolution_clock::now();
+    auto end = high_resolution_clock::now();
 
-    auto elapsed = endOne - startOne;
-    auto seconds = std::chrono::duration_cast<std::chrono::seconds>(elapsed);
+    auto elapsed = end - start;
+    printElapsed("Part 1", elapsed);
 
-    std::cout << "Solution Part 1 Seconds Elapsed: " << seconds.count() << std::endl;
-
-    auto startTwo = std::chrono::high_resolution_clock::now();
+    start = high_resolution_clock::now();
     daySolution.solvePartTwo();
-    auto endTwo = std::chrono::high_resolution_clock::now();
+    end = high_resolution_clock::now();
 
-    elapsed = endTwo - startTwo;
-    seconds = std::chrono::duration_cast<std::chrono::seconds>(elapsed);
+    elapsed = end - start;
+    printElapsed("Part 2", elapsed);
+}
 
-    std::cout << "Solution Part 2 Seconds Elapsed: " << seconds.count() << std::endl;
+int main() {
+
+
+    return 0;
 }
