@@ -2,6 +2,7 @@
 #include <chrono>
 
 #include "days/Day.hpp"
+#include "days/Day01/Day01.hpp"
 
 
 static void empiricalAnalysis(Day& daySolution) {
@@ -12,7 +13,7 @@ static void empiricalAnalysis(Day& daySolution) {
         auto ms = duration<double, std::milli>(elapsed).count();
         auto us = duration_cast<microseconds>(elapsed).count();
 
-        std::cout << part << "Elapsed time: "
+        std::cout << part << " Elapsed time: "
                   << std::fixed << std::setprecision(6) << sec << " s | "
                   << std::setprecision(3) << ms << " ms | "
                   << us << " us" << '\n';
@@ -34,7 +35,15 @@ static void empiricalAnalysis(Day& daySolution) {
 }
 
 int main() {
+    const auto day1Input = std::filesystem::path{AOC_INPUT_DIR} / "day1.txt";
 
+    Day01 day1;
+    day1.handleInput(day1Input);
+    empiricalAnalysis(day1);
+
+
+    const auto day2Input = std::filesystem::path{AOC_INPUT_DIR} / "day2.txt";
+    Day02 day2;
 
     return 0;
 }
