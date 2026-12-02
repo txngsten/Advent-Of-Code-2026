@@ -9,3 +9,5 @@ add_executable(aoc
         days/Day01/Day01.hpp
         days/Day01/Day01.cpp
 )
+
+target_compile_definitions(aoc PRIVATE AOC_INPUT_DIR="${CMAKE_SOURCE_DIR}/../../inputs")
