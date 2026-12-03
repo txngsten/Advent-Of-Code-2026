@@ -3,6 +3,7 @@
 
 #include "days/Day.hpp"
 #include "days/Day01/Day01.hpp"
+#include "days/Day02/Day02.hpp"
 
 
 static void empiricalAnalysis(Day& daySolution) {
@@ -36,14 +37,33 @@ static void empiricalAnalysis(Day& daySolution) {
 
 int main() {
     const auto day1Input = std::filesystem::path{AOC_INPUT_DIR} / "day1.txt";
+    const auto day2Input = std::filesystem::path{AOC_INPUT_DIR} / "day2.txt";
+    const auto day3Input = std::filesystem::path{AOC_INPUT_DIR} / "day3.txt";
+    const auto day4Input = std::filesystem::path{AOC_INPUT_DIR} / "day4.txt";
+    const auto day5Input = std::filesystem::path{AOC_INPUT_DIR} / "day5.txt";
+    const auto day6Input = std::filesystem::path{AOC_INPUT_DIR} / "day6.txt";
+    const auto day7Input = std::filesystem::path{AOC_INPUT_DIR} / "day7.txt";
+    const auto day8Input = std::filesystem::path{AOC_INPUT_DIR} / "day8.txt";
+    const auto day9Input = std::filesystem::path{AOC_INPUT_DIR} / "day9.txt";
+    const auto day10Input = std::filesystem::path{AOC_INPUT_DIR} / "day10.txt";
+    const auto day11Input = std::filesystem::path{AOC_INPUT_DIR} / "day11.txt";
+    const auto day12Input = std::filesystem::path{AOC_INPUT_DIR} / "day12.txt";
+
+    std::cout << "=== Day 1 ===\n";
 
     Day01 day1;
     day1.handleInput(day1Input);
     empiricalAnalysis(day1);
 
+    std::cout << '\n';
+    std::cout << "=== Day 2 ===\n";
 
-    const auto day2Input = std::filesystem::path{AOC_INPUT_DIR} / "day2.txt";
     Day02 day2;
+    day2.handleInput(day2Input);
+    empiricalAnalysis(day2);
+
+    std::cout << '\n';
+    std::cout << "=== Day 3 ===\n";
 
     return 0;
 }
