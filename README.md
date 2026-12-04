@@ -34,7 +34,7 @@ This problem can be solved in a few different ways, quickselect, min/max of list
 The solution I'll implement is a sorting one (sorting non-increasing order) that will sort the list and then take the product of the first 3 elements.
 But first we will need to use a hash-table to count the frequencies of each ID and then insert them into a list and sort them.
 
-> The time and space complexity of reading the input into some object/structure will not be accounted for.
+> The time and space complexity of reading the input will not be accounted for.
 The asymptotic analysis for this goes as follows: let $n$ be the input list lengtn, then our time complexity is
 $$
 O(n\log n) + O(n) = O(n\log n)
@@ -54,10 +54,53 @@ I would like to note that there's a linear time solution to part 1 but it would 
 Quickselect could be used in both cases.
 
 ## Day 2
+The elves are programming a robot that has a repeating set of colour waypoints. 
+There're a total of 6 colours which repeat in the same pattern and the instructions given will also be of those colours.
+The program gives the next colour to go to, and the distance is the distance between current colour and next occurrence of the instruction colour.
+We also also start on the red (r) and the following pattern repeats infinitely "roygbv".
 
 ### Part 1
+The elves want to compute the total distance covered by the robot for a given program input.
+
+To compute this we could iteratively simulate the entire set of input instructions on a repeating string using modular indexing.
+But we can also create a function that will return the distance between any two colours.
+
+Let us define a function $d(x, y)$ which returns the distance between colour $x$ and colour $y$.
+$$
+d(x, y) = \begin{cases}
+6 & \text{if } x = y \\
+(y - x + 6) \text{MOD} 6
+\end{cases}
+$$
+
+Then we simply iterate through the instructions and compute the distance and updating our index accordingly.
+
+If we let $n$ represent our input length then the time complexity is $O(n)$ and ignoring the space to store the input the space complexity is $O(1)$ since our distance computation is constant.
 
 ### Part 2
+Slight variation, now we can rearrange the input instructions as to maximize the total distance traversed by the robot.
+
+This one requires a bit of thinking and can also be solved in two different ways. 
+The key idea is that we want to make moves that allow us to maximize the total distance traversed, meaning that we want to initially take all possible reds as we start on red and traversing to a new red cell gives us a distance of 6.
+Then once we've exhausted all reds we want to make our way to the furthest away colour, which is violet.
+This pattern repeats until we have exhausted all colours.
+
+This leaves us with two different routes for solving this problem; sort the input based on this priority/scoring, or count frequencies of each input instruction and use a greedy approach.
+I'll be implementing the second as it's going to be more efficient.
+The key idea is that the majority of instructions when re-ordered will be just traversing to the same colour with a cost of 6.
+Meaning that we only need to create a rule for traversing to different colours which we will call a shift.
+This shift is the reduced distance between any two colours, that being the closer two colours are the larger the shift.
+
+The algorithm will go as follows:
+1. Count frequencies of each instruction colour.
+2. Greedily add the sum of all red's multiplied by 6.
+3. Reverse iterate through the colours (starting at violet) and not going back to red.
+4. If we have a count greater than 0 of the current colour, then add a cost of 6 - shift to the distance. Then re-initialize shift to 1.
+5. Else increase shift.
+6. Repeat steps 4 and 5 until all colours are exhausted.
+
+Time complexity is $O(n)$ only for counting the frequencies of each instruction. The second loop is simply constant of size 5.
+Space complexity is $O(1)$ the hashmap used for counting frequencies will have a max of 6 keys regardless of input size.
 
 ## Day 3
 
