@@ -69,7 +69,7 @@ Let us define a function $d(x, y)$ which returns the distance between colour $x$
 $$
 d(x, y) = \begin{cases}
 6 & \text{if } x = y \\
-(y - x + 6) \text{MOD} 6
+(y - x + 6) \text{ MOD } 6
 \end{cases}
 $$
 
