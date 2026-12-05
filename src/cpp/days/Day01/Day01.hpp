@@ -2,6 +2,7 @@
 #define AOC_2026_DAY01_H
 
 #include <filesystem>
+#include <vector>
 #include <unordered_map>
 
 #include "../Day.hpp"
