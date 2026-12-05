@@ -3,9 +3,6 @@
 
 #include <filesystem>
 #include <fstream>
-#include <stdexcept>
-#include <string>
-#include <vector>
 
 class Day {
 public:
