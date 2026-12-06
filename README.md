@@ -103,8 +103,27 @@ Time complexity is $O(n)$ only for counting the frequencies of each instruction.
 Space complexity is $O(1)$ the hashmap used for counting frequencies will have a max of 6 keys regardless of input size.
 
 ## Day 3
-
+The elves are following afforestation protocols for artificial forrest which require trees to be evenly spaced.
+Our input is a $n$ by $n$ grid containing empty cells `.` and tree cells `#`.
+ 
 ### Part 1
+The goal is to count the number of square arrangements made by the trees.
+
+To do this a simple approach is to iterate of over rows and columns, if we find a tree, search for another on the same row.
+If we find that other one compute the distance and check the two cells in the same columns but distance current row + distance.
+If we have a tree in all four positions we have a valid square and we can add it to the count.
+
+Time complexity of this approach for a grid of size $n^2$:
+$$
+O(n^2) \times O(\frac{n}{2}) = O(n^3)
+$$
+Scanning through the grid is $O(n^2)$ and each time we find a tree we scan the list onwards from that point which is $O(\frac{n}{2})$.
+
+Space complexity:
+$$
+O(n^2)
+$$
+Only for storing the input.
 
 ### Part 2
 
