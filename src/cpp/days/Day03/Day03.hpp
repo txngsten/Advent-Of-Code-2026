@@ -6,6 +6,7 @@
 #include <vector>
 #include <unordered_map>
 #include <string>
+#include <utility>
 
 class Day03 final : public Day {
 public:
@@ -15,6 +16,7 @@ public:
 
 private:
     std::vector<std::string> input;
+    [[nodiscard]] bool isTree(const std::pair<int, int>& cell) const;
 };
 
 #endif //AOC_2026_DAY03_HPP

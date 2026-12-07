@@ -68,8 +68,7 @@ int main() {
 
     Day03 day3;
     day3.handleInput(day3Input);
-    day3.solvePartOne();
-    day3.solvePartTwo();
+    empiricalAnalysis(day3);
 
     return 0;
 }
