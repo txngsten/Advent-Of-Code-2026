@@ -126,6 +126,36 @@ $$
 Only for storing the input.
 
 ### Part 2
+The problem now states that valid squares can be rotated meaning that our previous approach will missing certain cases.
+This means a valid input square formation can look like this:
+```text
+.#...
+....#
+.....
+#....
+...#.
+```
+
+I personally struggled a bit on this one and had to have a look at a [blog post](https://nickymeuleman.netlify.app/blog/aoc2026-day03/) but after reading through the solution I understand it and why it works.
+The core idea revolves around finding two trees, then computing the row and column difference between the two, and then finally using a linear algebra trick to rotate the 2d coordinates 90 degrees clockwise to then compute the last two corners for the expected square.
+
+The algorithm I implemented goes as follows:
+1. Iterate through each row and column until you hit a cell with a tree.
+2. Then start searching from that row and column + 1 for the next tree.
+3. Once you hit that compute the row and column difference $(x_2 - x_2, y_2 - y_1)$.
+4. Then rotate that vector/coordinate by 90 degrees clockwise as such $(y, -x)$.
+5. Add this vector to the first two trees to find the expected corners, if trees exist in both increase the counter.
+6. Repeat steps 2-5 until all rows and columns have been exhausted.
+
+This solution iterates through the $n^2$ grid and for each tree it sees it will then start iterating through the grid from that point performing another nester $O(n^2)$ search bringing the total time complexity to:
+$$
+O(n^4)
+$$
+
+Space complexity remains the same as part at:
+$$
+O(n^2)
+$$
 
 ## Day 4
 
