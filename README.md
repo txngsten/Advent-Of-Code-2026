@@ -158,10 +158,51 @@ O(n^2)
 $$
 
 ## Day 4
+The elves seek a shipment of parabolas but issues have arisen with the barcodes.
+We need to repair these barcodes before we can find the shipment.
+Our input is a list of these barcodes which are made up of letters 'r', 'o', 'y', 'g', 'b', and 'v'.
+We also have '?' wildcard characters which can be substituted for any character.
 
 ### Part 1
+We have access to a barcode printer that has associated cost with printing a character sequence of length $l$.
+To print off a sequence of length $l$ the cost is $l$ but if that sequence repeats, for example if our sequence is 'abcabc'.
+The cost will actually be 3, since the sequence 'abc' can be repeated twice and only costs us the 3 (weird printer).
+
+We are asked to find the sum of the minimum cost to repair all barcodes in the list. 
+To do this I initially tried an approach by counting the number of unique characters and the longest sequence of wildcard characters, but this approach proved not to work on all possible inputs.
+Instead a less elegant approach was taken where I iterate through all possible print lengths and check if characters matchup in their expected spots and skipping over wildcards as they can be anything we like.
+
+The algorithm goes as follows:
+1. Start with the length set to 1.
+2. Start at index 0 of the barcode and go up the current window length checking for character mismatches.
+3. If we get a mismatch of what we expect then break the loop and increase the length.
+4. Else the current sequence works for the barcode and we can return that as the minimum cost.
+5. Repeat until length is as long as the barcode.
+6. Repeat steps 1-5 for all barcodes taking the sum of these results.
+
+If we have $n$ barcodes of length $l$ and a windows size of length $w$ the time complexity of my approach is:
+$$
+O(n) \times O(l) \times O(l) \times (w \times \frac{n}{w}) = O(nl^2)
+$$
+
+Space complexity is just the input which is:
+$$
+O(nl)
+$$
 
 ### Part 2
+The input is now flattened into one massive barcode.
+I can just reuse the approach from before and flatten the input.
+
+Time complexity is for a barcode of length $n$:
+$$
+O(n^2)
+$$
+
+Space complexity is just:
+$$
+O(n)
+$$
 
 ## Day 5
 
