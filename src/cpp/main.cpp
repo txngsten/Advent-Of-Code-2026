@@ -7,6 +7,7 @@
 #include "days/Day03/Day03.hpp"
 #include "days/Day04/Day04.hpp"
 #include "days/Day05/Day05.hpp"
+#include "days//Day06/Day06.hpp"
 
 
 static void empiricalAnalysis(Day& daySolution) {
@@ -85,6 +86,14 @@ int main() {
     Day05 day5;
     day5.handleInput(day5Input);
     empiricalAnalysis(day5);
+
+    std::cout << '\n';
+    std::cout << "=== Day 6 ===\n";
+
+    Day06 day6;
+    day6.handleInput(day6Input);
+    day6.solvePartOne();
+    day6.solvePartTwo();
 
     return 0;
 }
