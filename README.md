@@ -205,10 +205,38 @@ O(n)
 $$
 
 ## Day 5
+All these problems have the elves hungry and now they need to heat up their lunch in a microwave, a *fancy* microwave.
+This microwave has a bunch of buttons which do different things, I'll not be listing them here.
 
 ### Part 1
+Using the *fancy* microwave the elves want to know the sum of all unique numbers that can be created by using at most 3 button presses.
+To solve this we can apply a recursive backtracking approach to explore all possible paths, but stopping at a recursion depth of 3.
+We will need to create a map of the buttons types and operands that are tied to each one, then at each step of the recursion we will apply all these buttons and use a set to track unique values and return the sum at the end.
+
+For an input containing $b$ unique buttons and $n$ unique values the time complexity is:
+$$
+O(b^3) + O(n) = O(b^3 + n)
+$$
+
+And space complexity is:
+$$
+O(n)
+$$
 
 ### Part 2
+The elves are intrigued by this microwave and likely have disregarded lunch entirely, now they want to know the sum of all unique numbers that can be produced of 4 digits or less.
+
+We can extend our solution from part 1 but removing the depth check and instead checking if the number exceeds or is equal to $10^5$.
+
+The time complexity for our new approach now has a new variable of recursion depth $d$:
+$$
+O(b^d + n)
+$$
+
+Space complexity now includes $d$ since depth is bounded by it:
+$$
+O(n + d)
+$$
 
 ## Day 6
 
