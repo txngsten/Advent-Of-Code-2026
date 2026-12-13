@@ -21,7 +21,7 @@ int Day04::minMatchLength(std::string_view barcode) {
     const auto n = static_cast<int>(barcode.length());
     for (auto width = 1; width <= n; width++) {
         auto ok = true;
-        for (auto mod = 0; mod < n && ok; mod++) {
+        for (auto mod = 0; mod < width && ok; mod++) {
             auto expected = '?';
             for (auto i = mod; i < n; i += width) {
                 if (barcode[i] == '?') continue;
