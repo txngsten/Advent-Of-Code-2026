@@ -2,7 +2,6 @@
 #define AOC_2026_DAY_H
 
 #include <filesystem>
-#include <fstream>
 
 class Day {
 public:
