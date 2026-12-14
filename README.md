@@ -239,8 +239,33 @@ O(n + d)
 $$
 
 ## Day 6
+Visibility is down due to storms and the elves need to light up the airfield.
+But the lighting system is all tangled up.
+We know which ones connect to each other and that they will make a square grid, meaning that all lights are connected to all neighbors.
 
 ### Part 1
+Given the list of which lights connect to each other find the exact center of the grid.
+
+To solve this problem we can view our system of lights and connections as vertices $V$ and edges $E$ in a bi-directional graph.
+Given we want to find the center and that lighting system makes a grid, we could find this by starting a Breadth First Search (BFS) from all four corners and keeping track of the layers/depth and then returning the light at the deepest depth.
+But to find those four corners will be tricky unless we observe that in a perfect grid, the all lights will have at least 3 connections expect the four corners which will all have two.
+
+So the algorithm goes as follows:
+1. Read input as a bi-directional graph, counting the amount of outgoing edges for each vertex.
+2. Find the 4 corners (only 4 with only 2 outgoing edges).
+3. Start a BFS from those 4 corners and use a map to track the layer which each vertex appears in.
+4. Iterate through the map and return the vertex with deepest layer.
+
+The time complexity for this approach will be:
+$$
+O(V + E)
+$$
+For the BFS and all other parts of the algorithm are linear with respect to either the amount of edges or vertices.
+
+Space complexity is the same as the time complexity for storing the graph:
+$$
+O(V + E)
+$$
 
 ### Part 2
 
