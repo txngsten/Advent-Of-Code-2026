@@ -75,8 +75,8 @@ std::pair<int, int> Day07::find(const std::string& name) {
 }
 
 void Day07::solvePartOne() {
-    const auto coords = find("SHOVEL");
-    std::cout << coords.first << ',' << coords.second << std::endl;
+    const auto [x, y] = find("SHOVEL");
+    std::cout << x << ',' << y << std::endl;
 }
 
 void Day07::solvePartTwo() {
