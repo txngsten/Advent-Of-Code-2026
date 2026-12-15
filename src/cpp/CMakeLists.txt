@@ -20,6 +20,16 @@ add_executable(aoc
         days/Day06/Day06.hpp
         days/Day07/Day07.cpp
         days/Day07/Day07.hpp
+        days/Day08/Day08.cpp
+        days/Day08/Day08.hpp
+        days/Day09/Day09.cpp
+        days/Day09/Day09.hpp
+        days/Day10/Day10.cpp
+        days/Day10/Day10.hpp
+        days/Day11/Day11.cpp
+        days/Day11/Day11.hpp
+        days/Day12/Day12.cpp
+        days/Day12/Day12.hpp
 )
 
 target_compile_definitions(aoc PRIVATE AOC_INPUT_DIR="${CMAKE_SOURCE_DIR}/../../inputs")

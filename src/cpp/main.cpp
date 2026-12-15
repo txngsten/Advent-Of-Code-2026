@@ -9,12 +9,18 @@
 #include "days/Day05/Day05.hpp"
 #include "days//Day06/Day06.hpp"
 #include "days//Day07/Day07.hpp"
+#include "days//Day08/Day08.hpp"
+#include "days//Day09/Day09.hpp"
+#include "days//Day10/Day10.hpp"
+#include "days//Day11/Day11.hpp"
+#include "days//Day12/Day12.hpp"
+
 
 
 static void empiricalAnalysis(Day& daySolution) {
     using namespace std::chrono;
 
-    auto printElapsed = [&daySolution](const std::string& part, auto elapsed) -> void {
+    auto printElapsed = [](const std::string& part, auto elapsed) -> void {
         auto sec = duration<double>(elapsed).count();
         auto ms = duration<double, std::milli>(elapsed).count();
         auto us = duration_cast<microseconds>(elapsed).count();
@@ -101,6 +107,41 @@ int main() {
     Day07 day7;
     day7.handleInput(day7Input);
     empiricalAnalysis(day7);
+
+    std::cout << '\n';
+    std::cout << "=== Day 8 ===\n";
+
+    Day08 day8;
+    day8.handleInput(day8Input);
+    empiricalAnalysis(day8);
+
+    std::cout << '\n';
+    std::cout << "=== Day 9 ===\n";
+
+    Day09 day9;
+    day9.handleInput(day9Input);
+    empiricalAnalysis(day9);
+
+    std::cout << '\n';
+    std::cout << "=== Day 10 ===\n";
+
+    Day10 day10;
+    day10.handleInput(day10Input);
+    empiricalAnalysis(day10);
+
+    std::cout << '\n';
+    std::cout << "=== Day 11 ===\n";
+
+    Day11 day11;
+    day11.handleInput(day11Input);
+    empiricalAnalysis(day11);
+
+    std::cout << '\n';
+    std::cout << "=== Day 12 ===\n";
+
+    Day12 day12;
+    day12.handleInput(day12Input);
+    empiricalAnalysis(day12);
 
     return 0;
 }
